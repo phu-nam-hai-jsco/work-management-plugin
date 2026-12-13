@@ -11,7 +11,7 @@ RUN cargo build --release --locked \
     && cp target/release/html2pdf /tmp/html2pdf-x86_64-unknown-linux-gnu \
     && cd /tmp && sha256sum html2pdf-x86_64-unknown-linux-gnu > html2pdf-x86_64-unknown-linux-gnu.sha256
 
-FROM python:3.12-slim AS weasyprint-builder
+FROM python:3.15-slim AS weasyprint-builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
     binutils \
     libpango-1.0-0 \
